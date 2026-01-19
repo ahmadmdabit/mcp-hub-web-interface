@@ -1,0 +1,31 @@
+{
+  "name": "mcp-hub-web-interface",
+  "version": "0.0.0",
+  "description": "Web interface for MCP Hub",
+  "main": "ui-server.js",
+  "scripts": {
+    "start": "node server.js",
+    "start-server": "mcp-hub --port 3000 --config \"C:\\Users\\ahmad\\mcp-global.json\"",
+    "dev": "nodemon server.js",
+    "start-cors": "cross-env CORS_ORIGIN=http://localhost:6000 node ui-server.js"
+  },
+  "dependencies": {
+    "koa": "^2.15.3",
+    "koa-bodyparser": "^4.4.1",
+    "koa-static": "^5.0.0",
+    "node-fetch": "^2.7.0"
+  },
+  "devDependencies": {
+    "cross-env": "^10.1.0",
+    "nodemon": "^3.0.1"
+  },
+  "keywords": [
+    "mcp",
+    "hub",
+    "mcp-hub",
+    "ui",
+    "interface",
+    "cors"
+  ],
+  "license": "MIT"
+}

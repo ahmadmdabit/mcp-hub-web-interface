@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
+  <link rel="manifest" href="assets/favicon/site.webmanifest">
+  <title>MCP Hub Web UI</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div><img src="assets/favicon/favicon-32x32.png" /> <b>MCP Hub Web UI</b></div>
+      <div>
+        <button onclick="loadServers()" class="refresh-btn btn-small">Refresh</button> 
+        <span id="header-stats" class="header-stats"></span>
+        Last updated: <span id="last-update">Never</span>
+      </div>
+    </header>
+
+    <div id="loading" class="loading">
+      <div class="loading-indicator"></div>
+      <p>Loading</p>
+    </div>
+
+    <div id="error" class="error-container" style="display: none;">
+      <div class="error-icon">⚠️</div>
+      <h2>Connection Error</h2>
+      <p id="error-message"></p>
+      <button onclick="loadServers()" class="retry-btn">Retry</button>
+    </div>
+
+    <div id="servers-container" class="servers-grid"></div>
+  </div>
+
+  <!-- Details Modal -->
+  <div id="details-modal" class="modal" style="display: none;">
+    <div class="modal-backdrop" onclick="closeModal()"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modal-title">Server Details</h2>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Execution Modal -->
+  <div id="execution-modal" class="modal" style="display: none;">
+    <div class="modal-backdrop" onclick="closeExecutionModal()"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="execution-title">Execute</h2>
+        <button class="modal-close" onclick="closeExecutionModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="execution-form" onsubmit="executeAction(event)">
+          <div id="form-fields"></div>
+          <div style="margin-top: 1.5rem; display: flex; gap: 1rem; justify-content: flex-end;">
+            <button type="button" class="btn-cancel" onclick="closeExecutionModal()">Cancel</button>
+            <button type="submit" class="btn-execute">Execute</button>
+          </div>
+        </form>
+        <div id="execution-result" style="display: none; margin-top: 1rem;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
